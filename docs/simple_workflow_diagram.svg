@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="980" viewBox="0 0 1200 980">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #14362c; }
+      .box { rx: 14; stroke-width: 2; }
+      .main { fill: #eaf6f0; stroke: #0b6e4f; }
+      .warn { fill: #fff4e5; stroke: #c47a00; }
+      .end { fill: #f2ecff; stroke: #6d4bc3; }
+      .text { font: 700 16px Arial, sans-serif; fill: #17342b; }
+      .small { font: 400 13px Arial, sans-serif; fill: #41584f; }
+      .arrow { stroke: #3f5a51; stroke-width: 2.4; fill: none; marker-end: url(#arrowhead); }
+      .label { font: 400 13px Arial, sans-serif; fill: #5d5d5d; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#3f5a51"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="50" class="title">MedTriage Simple Workflow</text>
+
+  <rect x="430" y="90" width="320" height="64" class="box main"/>
+  <text x="490" y="126" class="text">Patient enters message</text>
+  <text x="522" y="145" class="small">Streamlit UI</text>
+
+  <rect x="430" y="205" width="320" height="70" class="box warn"/>
+  <text x="525" y="240" class="text">Agent 0: Safety Triage</text>
+  <text x="485" y="260" class="small">Emergency detection runs first</text>
+
+  <rect x="120" y="320" width="270" height="70" class="box warn"/>
+  <text x="164" y="355" class="text">Emergency response template</text>
+  <text x="180" y="375" class="small">Immediate short-circuit output</text>
+
+  <rect x="430" y="320" width="320" height="70" class="box main"/>
+  <text x="475" y="355" class="text">Agent 1: PHI + Injection Check</text>
+  <text x="487" y="375" class="small">Redact PHI and detect prompt injection</text>
+
+  <rect x="810" y="320" width="250" height="70" class="box warn"/>
+  <text x="844" y="355" class="text">Blocked for manual review</text>
+  <text x="841" y="375" class="small">Injection / security event</text>
+
+  <rect x="430" y="440" width="320" height="64" class="box main"/>
+  <text x="509" y="476" class="text">Agent 2: Classifier</text>
+  <text x="489" y="495" class="small">Category, acuity, sentiment, confidence</text>
+
+  <rect x="430" y="555" width="320" height="64" class="box main"/>
+  <text x="512" y="591" class="text">Agent 3: Retriever</text>
+  <text x="483" y="610" class="small">Find relevant KB articles from ChromaDB</text>
+
+  <rect x="430" y="670" width="320" height="64" class="box main"/>
+  <text x="520" y="706" class="text">Agent 4: Drafter</text>
+  <text x="485" y="725" class="small">Generate patient-facing draft response</text>
+
+  <rect x="430" y="785" width="320" height="70" class="box main"/>
+  <text x="497" y="820" class="text">Agent 5: Clinical Critic</text>
+  <text x="471" y="840" class="small">Approve, revise once, or escalate</text>
+
+  <rect x="820" y="770" width="250" height="70" class="box main"/>
+  <text x="887" y="805" class="text">Revision Loop</text>
+  <text x="848" y="825" class="small">If fixable, send back to Drafter once</text>
+
+  <rect x="430" y="900" width="320" height="70" class="box main"/>
+  <text x="458" y="935" class="text">Agent 6: Final PHI Check + Audit Log</text>
+  <text x="504" y="955" class="small">Single final exit point</text>
+
+  <rect x="80" y="900" width="250" height="70" class="box end"/>
+  <text x="142" y="935" class="text">Emergency Output</text>
+  <text x="111" y="955" class="small">Emergency short-circuit response</text>
+
+  <rect x="810" y="900" width="180" height="70" class="box end"/>
+  <text x="845" y="935" class="text">Auto-Response</text>
+  <text x="833" y="955" class="small">Safe patient reply sent</text>
+
+  <rect x="1010" y="900" width="150" height="70" class="box end"/>
+  <text x="1029" y="935" class="text">Clinician Queue</text>
+  <text x="1029" y="955" class="small">Manual review</text>
+
+  <line x1="590" y1="154" x2="590" y2="205" class="arrow"/>
+  <line x1="510" y1="275" x2="300" y2="320" class="arrow"/>
+  <line x1="590" y1="275" x2="590" y2="320" class="arrow"/>
+  <line x1="670" y1="355" x2="810" y2="355" class="arrow"/>
+  <line x1="590" y1="390" x2="590" y2="440" class="arrow"/>
+  <line x1="590" y1="504" x2="590" y2="555" class="arrow"/>
+  <line x1="590" y1="619" x2="590" y2="670" class="arrow"/>
+  <line x1="590" y1="734" x2="590" y2="785" class="arrow"/>
+  <line x1="750" y1="805" x2="820" y2="805" class="arrow"/>
+  <path d="M 820 805 C 870 805, 870 702, 750 702" class="arrow"/>
+  <line x1="590" y1="855" x2="590" y2="900" class="arrow"/>
+
+  <line x1="255" y1="390" x2="255" y2="900" class="arrow"/>
+  <line x1="935" y1="390" x2="935" y2="900" class="arrow"/>
+  <line x1="620" y1="970" x2="1010" y2="935" class="arrow"/>
+
+  <text x="316" y="305" class="label">If emergency</text>
+  <text x="607" y="305" class="label">If safe</text>
+  <text x="717" y="345" class="label">If injection</text>
+  <text x="882" y="757" class="label">If revision needed</text>
+</svg>

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120">
+  <defs>
+    <style>
+      .title { font: 700 28px Arial, sans-serif; fill: #15342b; }
+      .subtitle { font: 400 14px Arial, sans-serif; fill: #567267; }
+      .lane { fill: #f8fbfa; stroke: #d7e6df; stroke-width: 1.5; rx: 18; }
+      .lane-title { font: 700 18px Arial, sans-serif; fill: #1c4a3a; }
+      .box { stroke-width: 2; rx: 14; }
+      .infra { fill: #eef4ff; stroke: #6a8fe0; }
+      .agent { fill: #eaf6f0; stroke: #0b6e4f; }
+      .safety { fill: #fff4e4; stroke: #c27a00; }
+      .output { fill: #f4eeff; stroke: #7b55c7; }
+      .support { fill: #f7f9fc; stroke: #95a7bf; }
+      .text { font: 700 16px Arial, sans-serif; fill: #18352d; }
+      .small { font: 400 13px Arial, sans-serif; fill: #3e564d; }
+      .arrow { stroke: #415c52; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+      .branch { stroke: #9a6a00; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+      .rev { stroke: #7b55c7; stroke-width: 2.2; fill: none; marker-end: url(#arrowhead); }
+      .dashed { stroke-dasharray: 8 7; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#415c52"/>
+    </marker>
+  </defs>
+
+  <text x="56" y="48" class="title">MedTriage Full Project Architecture</text>
+  <text x="56" y="74" class="subtitle">Meridian Health multi-agent patient portal triage system</text>
+
+  <rect x="40" y="100" width="1720" height="120" class="lane"/>
+  <text x="64" y="130" class="lane-title">Frontend and Hosting</text>
+
+  <rect x="90" y="150" width="210" height="48" class="box infra"/>
+  <text x="132" y="180" class="text">Patient / Demo User</text>
+
+  <rect x="360" y="150" width="230" height="48" class="box infra"/>
+  <text x="423" y="180" class="text">Browser</text>
+
+  <rect x="650" y="138" width="290" height="72" class="box infra"/>
+  <text x="720" y="170" class="text">Hugging Face Docker Space</text>
+  <text x="724" y="191" class="small">Dockerfile + Space secrets + Streamlit port 8501</text>
+
+  <rect x="1030" y="138" width="320" height="72" class="box infra"/>
+  <text x="1142" y="170" class="text">Streamlit UI</text>
+  <text x="1101" y="191" class="small">ui/app.py - Triage Console + Analytics Dashboard</text>
+
+  <line x1="300" y1="174" x2="360" y2="174" class="arrow"/>
+  <line x1="590" y1="174" x2="650" y2="174" class="arrow"/>
+  <line x1="940" y1="174" x2="1030" y2="174" class="arrow"/>
+
+  <rect x="40" y="250" width="1720" height="140" class="lane"/>
+  <text x="64" y="280" class="lane-title">Core Runtime and Orchestration</text>
+
+  <rect x="140" y="304" width="270" height="58" class="box infra"/>
+  <text x="214" y="336" class="text">Pipeline Runner</text>
+  <text x="190" y="354" class="small">core/pipeline.py - ticketing, streaming, logging</text>
+
+  <rect x="490" y="304" width="290" height="58" class="box infra"/>
+  <text x="560" y="336" class="text">LangGraph Orchestrator</text>
+  <text x="548" y="354" class="small">core/graph.py - routing, branching, revision loop</text>
+
+  <rect x="860" y="292" width="320" height="82" class="box infra"/>
+  <text x="958" y="326" class="text">Shared Workflow State</text>
+  <text x="932" y="346" class="small">core/state.py - MedTriageState</text>
+  <text x="901" y="365" class="small">message metadata, scores, KB chunks, drafts, audit</text>
+
+  <line x1="1188" y1="174" x2="1188" y2="304" class="arrow"/>
+  <line x1="410" y1="333" x2="490" y2="333" class="arrow"/>
+  <line x1="780" y1="333" x2="860" y2="333" class="arrow"/>
+  <line x1="1020" y1="292" x2="1020" y2="250" class="arrow dashed"/>
+
+  <rect x="40" y="420" width="1720" height="330" class="lane"/>
+  <text x="64" y="450" class="lane-title">Main Agent Workflow</text>
+
+  <rect x="70" y="520" width="200" height="82" class="box safety"/>
+  <text x="118" y="553" class="text">Agent 0: Safety Triage</text>
+  <text x="92" y="574" class="small">keyword scan + Claude Haiku backup</text>
+  <text x="106" y="593" class="small">fail-closed emergency detection</text>
+
+  <rect x="355" y="520" width="210" height="82" class="box safety"/>
+  <text x="378" y="553" class="text">Emergency Response</text>
+  <text x="382" y="574" class="small">deterministic emergency template</text>
+  <text x="407" y="593" class="small">short-circuit branch</text>
+
+  <rect x="650" y="520" width="210" height="82" class="box agent"/>
+  <text x="661" y="553" class="text">Agent 1: PHI Security Input</text>
+  <text x="677" y="574" class="small">PHI redaction + injection detection</text>
+  <text x="699" y="593" class="small">wrap untrusted patient content</text>
+
+  <rect x="945" y="520" width="180" height="82" class="box agent"/>
+  <text x="975" y="553" class="text">Agent 2: Classifier</text>
+  <text x="973" y="574" class="small">category + acuity + sentiment</text>
+  <text x="994" y="593" class="small">confidence + reasoning</text>
+
+  <rect x="1210" y="520" width="180" height="82" class="box agent"/>
+  <text x="1240" y="553" class="text">Agent 3: Retriever</text>
+  <text x="1245" y="574" class="small">dual semantic search</text>
+  <text x="1236" y="593" class="small">top KB chunks from ChromaDB</text>
+
+  <rect x="1475" y="520" width="180" height="82" class="box agent"/>
+  <text x="1509" y="553" class="text">Agent 4: Drafter</text>
+  <text x="1512" y="574" class="small">Claude Sonnet response draft</text>
+  <text x="1502" y="593" class="small">KB-grounded, non-clinical prompt</text>
+
+  <rect x="1340" y="645" width="205" height="82" class="box agent"/>
+  <text x="1362" y="678" class="text">Agent 5: Clinical Critic</text>
+  <text x="1365" y="699" class="small">policy review + escalation logic</text>
+  <text x="1392" y="718" class="small">bounded revision feedback</text>
+
+  <rect x="1010" y="645" width="230" height="82" class="box agent"/>
+  <text x="1028" y="678" class="text">Agent 6: Security Output + Audit</text>
+  <text x="1050" y="699" class="small">output scrub + final response + audit entry</text>
+  <text x="1094" y="718" class="small">single exit point</text>
+
+  <line x1="270" y1="561" x2="355" y2="561" class="branch"/>
+  <line x1="270" y1="582" x2="650" y2="582" class="arrow"/>
+  <line x1="565" y1="561" x2="1010" y2="686" class="branch"/>
+  <line x1="860" y1="561" x2="945" y2="561" class="arrow"/>
+  <line x1="1125" y1="561" x2="1210" y2="561" class="arrow"/>
+  <line x1="1390" y1="561" x2="1475" y2="561" class="arrow"/>
+  <line x1="1565" y1="602" x2="1442" y2="645" class="arrow"/>
+  <line x1="1340" y1="686" x2="1240" y2="686" class="arrow"/>
+  <path d="M 1442 645 C 1442 610, 1565 610, 1565 602" class="rev"/>
+  <path d="M 1545 686 C 1635 686, 1635 748, 1470 748 C 1210 748, 1210 748, 1240 727" class="arrow"/>
+  <path d="M 755 602 C 755 660, 900 686, 1010 686" class="branch"/>
+
+  <text x="296" y="548" class="small">Emergency branch</text>
+  <text x="566" y="616" class="small">Injection short-circuit</text>
+  <text x="1498" y="636" class="small">Critic review</text>
+  <text x="1494" y="776" class="small">Approve / escalate</text>
+
+  <rect x="40" y="780" width="1720" height="260" class="lane"/>
+  <text x="64" y="810" class="lane-title">Supporting Components and Outputs</text>
+
+  <rect x="70" y="850" width="200" height="68" class="box support"/>
+  <text x="103" y="883" class="text">Emergency Keywords</text>
+  <text x="90" y="902" class="small">utils/emergency_keywords.py</text>
+
+  <rect x="320" y="850" width="240" height="68" class="box support"/>
+  <text x="352" y="883" class="text">PHI Redaction Utilities</text>
+  <text x="351" y="902" class="small">utils/phi_redaction.py - input and output scrub</text>
+
+  <rect x="610" y="850" width="250" height="68" class="box support"/>
+  <text x="680" y="883" class="text">Prompts</text>
+  <text x="643" y="902" class="small">safety, injection, classifier, drafter, critic</text>
+
+  <rect x="910" y="850" width="250" height="68" class="box support"/>
+  <text x="971" y="883" class="text">Model Wrappers</text>
+  <text x="949" y="902" class="small">utils/models.py - Claude Haiku + Sonnet + retries</text>
+
+  <rect x="1210" y="835" width="260" height="83" class="box support"/>
+  <text x="1266" y="868" class="text">Knowledge Layer</text>
+  <text x="1233" y="888" class="small">articles.json -> build_index.py -> ChromaDB</text>
+  <text x="1265" y="907" class="small">semantic retrieval for Agent 3</text>
+
+  <rect x="1520" y="835" width="210" height="83" class="box support"/>
+  <text x="1562" y="868" class="text">Audit and Logs</text>
+  <text x="1544" y="888" class="small">utils/audit_logger.py + logs/*.json</text>
+  <text x="1556" y="907" class="small">analytics dashboard metrics</text>
+
+  <rect x="180" y="950" width="220" height="56" class="box output"/>
+  <text x="201" y="983" class="text">Emergency Short-Circuit Output</text>
+
+  <rect x="460" y="950" width="190" height="56" class="box output"/>
+  <text x="500" y="983" class="text">Auto-Response</text>
+
+  <rect x="710" y="950" width="210" height="56" class="box output"/>
+  <text x="742" y="983" class="text">Clinician Queue</text>
+
+  <rect x="980" y="950" width="250" height="56" class="box output"/>
+  <text x="1007" y="983" class="text">Blocked Injection / Manual Review</text>
+
+  <line x1="170" y1="602" x2="170" y2="850" class="arrow dashed"/>
+  <line x1="730" y1="602" x2="440" y2="850" class="arrow dashed"/>
+  <line x1="755" y1="520" x2="735" y2="918" class="arrow dashed"/>
+  <line x1="1035" y1="520" x2="735" y2="918" class="arrow dashed"/>
+  <line x1="1565" y1="520" x2="1035" y2="850" class="arrow dashed"/>
+  <line x1="1300" y1="520" x2="1340" y2="835" class="arrow dashed"/>
+  <line x1="1125" y1="727" x2="1625" y2="835" class="arrow dashed"/>
+  <line x1="1125" y1="727" x2="290" y2="950" class="arrow"/>
+  <line x1="1125" y1="727" x2="555" y2="950" class="arrow"/>
+  <line x1="1125" y1="727" x2="815" y2="950" class="arrow"/>
+  <line x1="1125" y1="727" x2="1105" y2="950" class="arrow"/>
+</svg>
